@@ -1,0 +1,61 @@
+#include <stdio.h>
+#define MAX 100
+
+int tree[MAX];
+int size = 0;
+void insert(int value) {
+    if (size >= MAX) {
+        printf("Tree dolu!\n");
+        return;
+    }
+    tree[size++] = value;
+}
+void preorder(int index) {
+    if (index >= size)
+        return;
+
+    printf("%d ", tree[index]);
+    preorder(2 * index + 1);
+    preorder(2 * index + 2);
+}
+void inorder(int index) {
+    if (index >= size)
+        return;
+
+    inorder(2 * index + 1);
+    printf("%d ", tree[index]);
+    inorder(2 * index + 2);
+}
+void postorder(int index) {
+    if (index >= size)
+        return;
+
+    postorder(2 * index + 1);
+    postorder(2 * index + 2);
+    printf("%d ", tree[index]);
+}
+
+int main() {
+    int n, x;
+
+    printf("Eleman sayisini gir: ");
+    scanf("%d", &n);
+
+    printf("Elemanlari gir:\n");
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &x);
+        insert(x);
+    }
+
+    printf("\nPreorder Traversal: ");
+    preorder(0);
+
+    printf("\nInorder Traversal: ");
+    inorder(0);
+
+    printf("\nPostorder Traversal: ");
+    postorder(0);
+
+    return 0;
+}
+
